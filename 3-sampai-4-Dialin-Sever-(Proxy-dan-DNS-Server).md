@@ -6,15 +6,15 @@ Prinsip kerja dari DNS Server adalah dengan menerjemahkan sebuah nama jaringan k
 
 -> Konfigurasi Ip Address
 
-nano /etc/network/interfaces
+`nano /etc/network/interfaces`
 
 Isikan konfigurasi Ip Address seperti dibawah
 
-#The primary network interface
+`#The primary network interface`
 
-auto enp0s3
+`auto enp0s3`
 
-iface enp0s3 inet static <- Alamat Ip Server
+`iface enp0s3 inet static <- Alamat Ip Server`
 
       `address 192.168.5.5`
 
@@ -25,41 +25,84 @@ iface enp0s3 inet static <- Alamat Ip Server
       `dns-nameservers 192.168.5.5`
 
       `dns-search bem.poltektedc.org`
-auto enp0s8
+`auto enp0s8`
 
-iface enp0s8 inet dhcp <- Alamat Ip ISP Untuk Koneksi ke Internet
+`iface enp0s8 inet dhcp` <- Alamat Ip ISP Untuk Koneksi ke Internet
 
 -> Install DNS Server
 
-apt-get install bind9
+`apt-get install bind9`
 
 -> Masuk ke Direktori Bind9
 
-cd /etc/bind
+`cd /etc/bind`
 
 -> konfigurasi File named.conf.local
 
-nano named.conf.local
+`nano named.conf.local`
 
 Isikan konfigurasi Seperti Dibawah
 
-zone "bem.poltektedc.org" {
+`zone "bem.poltektedc.org" {`
 
-type master;
+`type master;`
 
-file "/etc/bind/db.1";
+`file "/etc/bind/db.1";`
 
-};
+`};`
 
-zone "5.168.192.in-addr.arpa" {
+`zone "5.168.192.in-addr.arpa" {`
 
-type master;
+`type master;`
 
-file "/etc/bind/db.2";
+`file "/etc/bind/db.2";`
 
-};
+`};`
 
-Sesudah itu save konfigurasinya dengan ctrl+x y Enter
+Sesudah itu save konfigurasinya dengan `ctrl+x` `y` `Enter`
+
+-> Copykan file db.local ke db.1 dan db.127 ke db.2
+
+`cp db.local db.1`
+
+`cp db.127 db.2`
+
+-> Lalu Konfigurasi File db.1
+
+`nano db.1`
+
+Lalu Sesuaikan konfigurasi seperti dibawah
+
+`;`
+
+`; BIND data file for local loopback interface`
+
+`;`
+
+`$TTL 604800`
+
+`@ IN SOA bem.poltektedc.org. root.bem.poltektedc.org. (`
+
+                          `2         ; Serial`
+
+                     `604800         ; Refresh`
+
+                      `86400         ; Retry`
+
+                    `2419200         ; Expire`
+
+                     `604800 )       ; Negative Cache TTL`
+`;`
+
+`@ IN NS bem.poltektedc.org.`
+
+`IN A 192.168.5.5`
+
+`IN A 192.168.5.5`
+
+`www IN A 192.168.5.5`
+
+Sesudah Itu Save Konfigurasinya Tekan `ctrl+x` `y` `enter`
 
 -> Lalu Konfigurasi File db.2
 
