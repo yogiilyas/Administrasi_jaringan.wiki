@@ -16,15 +16,9 @@ Isikan konfigurasi Ip Address seperti dibawah
 
 `iface enp0s3 inet static <- Alamat Ip Server`
 
-      `address 192.168.5.5`
+      `address 192.168.10.1`
 
       `netmask 255.255.255.0`
-
-      `network 192.168.5.0`
-
-      `dns-nameservers 192.168.5.5`
-
-      `dns-search bem.poltektedc.org`
 
 `auto enp0s8`
 
@@ -44,33 +38,33 @@ Isikan konfigurasi Ip Address seperti dibawah
 
 Isikan konfigurasi Seperti Dibawah
 
-`zone "bem.poltektedc.org" {`
+`zone "yogi.com" {`
 
 `type master;`
 
-`file "/etc/bind/db.1";`
+`file "/etc/bind/db.yogi";`
 
 `};`
 
-`zone "5.168.192.in-addr.arpa" {`
+`zone "10.168.192.in-addr.arpa" {`
 
 `type master;`
 
-`file "/etc/bind/db.2";`
+`file "/etc/bind/db.192";`
 
 `};`
 
 Sesudah itu save konfigurasinya dengan `ctrl+x` `y` `Enter`
 
--> Copykan file db.local ke db.1 dan db.127 ke db.2
+-> Copykan file db.local ke db.yogi dan db.127 ke db.192
 
-`cp db.local db.1`
+`cp db.local db.yogi`
 
-`cp db.127 db.2`
+`cp db.127 db.192`
 
--> Lalu Konfigurasi File db.1
+-> Lalu Konfigurasi File db.yogi
 
-`nano db.1`
+`nano db.yogi`
 
 Lalu Sesuaikan konfigurasi seperti dibawah
 
