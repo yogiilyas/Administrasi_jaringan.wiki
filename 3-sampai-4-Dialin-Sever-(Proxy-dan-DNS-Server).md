@@ -261,4 +261,3 @@ Contoh IP Server 192.168.5.5 Port 3128
 
 Sesudah disetting coba buka situs yang tadi telah diblokir diserver apakah terblokir atau tidak.
 
- Add a custom footer
