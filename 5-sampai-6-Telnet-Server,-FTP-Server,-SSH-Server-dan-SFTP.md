@@ -20,14 +20,14 @@ Dengan menggunakan aplikasi Puty Client dapat me remote server berbasis CLI, han
 
 Contoh Masukan IP Server 192.168.5.5 Port 23 diaplikasi Puty -> untuk telnet Port yang dipake 23
 
-**Konsep FTP Server**
+## **3. Konsep FTP Server**
 
 Pada FTP terdapat sebuah model FTP, model FTP adalah standar yang mampu mendeskripsikan sebuah operasi sederhana. Model FTP memiliki tugas mendefinisikan perintah yang berpartisipasi dalam sebuah perpindahan file dari kedua kanal komunikasi yang terbentuk serta komponen-komponen FTP yang mengatur kedua kanal dan definisi terminologi yang digunakan untuk komponen-komponen tersebut.
 
 Sesuai namanya yaitu file transfer protocol (FTP) yang berarti segala prosesnya masuk dalam protokol client dan server. Client FTP disebut sebagai user, dimana para pengguna FTP melakukan perintah dan proses dari mesin yang disebut client.
 Proses ini berupa serangkaian operasi pada perangkat lunak FTP. Sedangkan pengertian File transfer protocol server atau FTP server adalah tempat dimana FTP client terhubung dan melakukan proses yang berlangsung.
 
-**FTP Server**
+## **3. FTP Server**
 
 -> Instalasi FTP Server
 
@@ -57,7 +57,7 @@ Dengan menggunakan aplikasi Puty Client dapat me remote server berbasis CLI, han
 
 Contoh Masukan IP Server 192.168.5.5 Port 22 diaplikasi Puty -> untuk FTP port yang dipake 22
 
-## **Konsep SSH dan SFTP**
+## **4. Konsep SSH dan SFTP**
 
 **-> SSH**
 
@@ -88,3 +88,30 @@ Langkah 6 : Informasi antar Client Sudah Bisa dilakukan
 
 Mengamankan proses transfer dan copy file dengan menggunakkan fitur yang ada pada ssh, baik secara enkripsi,kompersi dan public key.
 
+## **5. Instalasi dan konfigurasi SSH dan SFTP**
+
+**-> SSH Server**
+
+-> Secara Default SSH Sudah Terinstall di Ubuntu Server, Jika Belum Install Dengan Perintah
+
+`apt-get install openssh-server`
+
+**-> SFTP Server**
+
+-> Instalasi SFTPD
+
+`apt-get install proftpd`
+
+Pilih “stand alone” ketika muncul pilihan saat installasi.
+
+-> Konfigurasi SFTPD
+
+Setelah terinstall, pastikan sudah masuk sebagai akun root, edit file `nano /etc/proftpd/proftpd.conf`
+
+Ubah ServerName dengan domain atau IP Server
+
+ServerName "domain/IP"
+
+Hilangkan `#` pada DefaultRoot
+
+Sesudah itu save konfigurasinya dengan `ctrl+x` `y` `Enter`
