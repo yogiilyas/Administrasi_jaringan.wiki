@@ -8,7 +8,7 @@ Dibawah ini adalah beberapa langkah untuk membangun remote server:
 3. Pada remote server, tentukan metode untuk pemetaan login dan user ke login dan user milik server.
 4. Tentukan pilihan remote untuk pengecekan password.
 
-**Instalasi dan kongigurasi Telnet**
+## **2. Instalasi dan kongigurasi Telnet**
 
 -> Instalasi Telnet
 
